@@ -1,0 +1,5 @@
+p q r
+-p q s
+p -r -s
+-q r t
+-p -s -t
