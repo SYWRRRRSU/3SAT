@@ -65,18 +65,6 @@ def draw_reduction_graph(
     figure_width = max(10, 3.2 * len(clauses))
     fig, ax = plt.subplots(figsize=(figure_width, 7))
 
-    nx.draw_networkx_nodes(
-        G,
-        positions,
-        node_shape="o",
-        node_color="#EAF2FF",
-        edgecolors="#1F4E79",
-        linewidths=1.4,
-        node_size=1750,
-        ax=ax,
-    )
-    nx.draw_networkx_labels(G, positions, labels=labels, font_size=10, ax=ax)
-
     nx.draw_networkx_edges(
         G,
         positions,
@@ -96,6 +84,17 @@ def draw_reduction_graph(
         alpha=0.85,
         ax=ax,
     )
+    nx.draw_networkx_nodes(
+        G,
+        positions,
+        node_shape="o",
+        node_color="#EAF2FF",
+        edgecolors="#1F4E79",
+        linewidths=1.4,
+        node_size=1750,
+        ax=ax,
+    )
+    nx.draw_networkx_labels(G, positions, labels=labels, font_size=10, ax=ax)
 
     formula_text = f"输入 3SAT 公式：{formula_to_string(clauses)}"
     if problem_type == "vertex_cover":
